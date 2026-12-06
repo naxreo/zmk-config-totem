@@ -146,6 +146,12 @@
             #binding-cells = <0>;
             bindings = <&kp LC(UP)>;
         };
+
+        macro_enters: macro_enters {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp RET &kp RET>;
+        };
     };
 
     combos {
@@ -168,14 +174,14 @@
             key-positions = <0 1>;
         };
 
-        cb_backspace {
-            bindings = <&kp BACKSPACE>;
-            key-positions = <8 9>;
-        };
-
         cb_tab {
             bindings = <&kt TAB>;
             key-positions = <10 11>;
+        };
+
+        cb_enters {
+            bindings = <&macro_enters>;
+            key-positions = <16 17>;
         };
     };
 
@@ -226,8 +232,8 @@
             display-name = "NAV";
             bindings = <
         &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5    &kp NUMBER_6    &kp NUMBER_7   &kp NUMBER_8   &kp NUMBER_9  &kp NUMBER_0
-        &kp LG(LEFT)  &kp LA(LEFT)  &kp LA(RIGHT) &kp LG(RIGHT) &kp TILDE       &kp LEFT_ARROW  &kp DOWN       &kp UP         &kp RIGHT     &kp PG_UP
-&kp LS(LG(C))  &trans        &trans        &kp LG(C)        &kp LG(V)        &kp COLON       &kp DELETE      &kp BACKSPACE  &kp COMMA       &kp DOT &kp PG_DN   &trans
+        &kp LG(LEFT)  &kp LA(LEFT)  &kp LA(RIGHT) &kp LG(RIGHT) &kp TILDE       &kp LEFT_ARROW  &kp DOWN       &kp UP         &kp RIGHT     &kp DQT
+&kp LS(LG(C))  &trans        &trans        &kp LG(C)        &kp LG(V)        &kp COLON       &kp DELETE      &kp BACKSPACE  &kp COMMA       &kp DOT &kp QMARK   &trans
                                     &trans        &trans        &trans          &trans          &trans         &kp LS(ENTER)
             >;
         };
